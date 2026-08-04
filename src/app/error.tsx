@@ -7,17 +7,17 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
-      <h2 className="text-2xl font-bold mb-4">Something went wrong!</h2>
-      <p className="text-gray-400 mb-6 text-center">
+    <div className="flex min-h-[60vh] flex-col items-center justify-center px-4">
+      <h2 className="font-display text-2xl font-bold text-ink mb-4">Something went wrong!</h2>
+      <p className="mb-6 text-center text-ink-mute">
         We apologize for the inconvenience. Please try again.
       </p>
       <button
         onClick={reset}
-        className="bg-transparent hover:bg-[#0ea5e9]/10 text-white font-bold py-3 px-6 rounded-full inline-flex items-center transition-all shadow-lg hover:shadow-xl border-2 border-[#0ea5e9]"
+        className="rounded-xl bg-coral px-6 py-3 font-bold text-white transition hover:bg-coral-dark focus-ring"
       >
         Try again
       </button>
     </div>
   );
-} 
+}

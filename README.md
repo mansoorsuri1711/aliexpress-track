@@ -1,32 +1,13 @@
-# Alano DT 6 (alanodt6.com.pk)
+# AliExpress Tracking (aliexpresstracking.org)
 
-Next.js marketing site for **Alano DT 6** — Dragon Tiger / casino APK guides for Pakistan.
-
-## Stack
-
-- Next.js App Router + TypeScript
-- Tailwind CSS + Poppins
-- Domain: `https://alanodt6.com.pk`
+Next.js App Router site for **https://aliexpresstracking.org** — package tracker, SEO guides, and AdSense-ready layout.
 
 ## Scripts
 
-```bash
-npm run dev
-npm run build
-npm start
-```
+- `npm run dev` — local development
+- `npm run build` / `npm start` — production
+- `npm run fetch:logos` — refresh carrier logos (optional `TRACKINGMORE_API_KEY`)
 
-## Brand config
+## Domain
 
-Edit `src/lib/siteConfig.ts` for domain, download URL, version, ratings, and image paths.
-
-## Images
-
-Place final WebP assets in `public/` using these filenames (placeholders already present):
-
-- `alano-dt-6.webp`, `alano-dt-6-logo.webp`
-- `alano-dt-6-game-interface.webp`, `alano-dt-6-games.webp`
-- `alano-dt-6-earn-bonus.webp`, `alano-dt-6-add-money.webp`
-- `alano-dt-6-withdraw-money.webp`, `alano-dt-6-refer-and-earn.webp`
-- `alano-dt-6-recharge-rebate.webp`, `alano-dt-6-bind-mail.webp`
-- `feature/og-image.webp`, `feature/og-image-square.webp`, `feature/twitter-card.webp`
+Canonical origin is configured in `src/lib/siteConfig.ts` as `https://aliexpresstracking.org`.

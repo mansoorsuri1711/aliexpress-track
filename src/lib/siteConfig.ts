@@ -1,80 +1,131 @@
-/** Central brand / domain config for Alano DT 6 */
-export const SITE_ORIGIN = "https://alanodt6.com.pk";
+/** Central brand / domain config for AliExpress Tracking */
+export const SITE_ORIGIN = "https://aliexpresstracking.org";
 
 export const BRAND = {
-  name: "Alano DT 6",
-  shortName: "Alanodt6",
-  keyword: "alano dt 6",
-  domain: "alanodt6.com.pk",
-  email: "support@alanodt6.com.pk",
-  twitter: "@alanodt6",
-  version: "1.0.0",
-  fileSize: "55MB",
-  androidMin: "Android 5.0+",
-  ratingValue: "4.5",
-  ratingCount: "500000",
-  developer: "Alano Inc.",
+  name: "AliExpress Tracking",
+  shortName: "AliExpress Tracking",
+  keyword: "aliexpress tracking",
+  domain: "aliexpresstracking.org",
+  email: "aliexpresstracking.site@gmail.com",
+  twitter: "@AliExpress_EN",
+  tagline: "Quickly Track Your Orders & Shipments",
+  description:
+    "Track AliExpress orders worldwide in seconds. Paste your tracking number for live status, carrier history, and clearer delivery updates at aliexpresstracking.org.",
 } as const;
 
-/** External APK download CTA */
-export const DOWNLOAD_URL = "https://alanodt2.com?code=16896870";
+export const AFFILIATE_URL =
+  "https://best.aliexpress.com/?aff_fcid=3183946d67304c04a460d20b49038ade-1774975663790-08228-_DedT6rr&tt=CPS_NORMAL&aff_fsk=_DedT6rr&aff_platform=portals-tool&sk=_DedT6rr&aff_trace_key=3183946d67304c04a460d20b49038ade-1774975663790-08228-_DedT6rr&terminal_id=a573f1b9539945588e3bb5ffdd498907&afSmartRedirect=y";
 
 export const ROUTES = {
   home: "/",
-  download: "/download-alano-dt-6",
-  deposit: "/deposit-money-in-alano-dt-6",
-  withdraw: "/withdraw-money-from-alano-dt-6",
-  pc: "/alano-dt-6-for-pc",
   about: "/about-us",
-  blog: "/blog",
+  blog: "/category/blog",
   contact: "/contact-us",
-  privacy: "/privacy",
+  privacy: "/privacy-policy",
   disclaimer: "/disclaimer",
 } as const;
 
 export const IMAGES = {
-  hero: "/alano-dt-6-app-icon.webp",
-  logo: "/alano-dt-6-logo.webp",
-  gameInterface: "/alano-dt-6-game-interface.webp",
-  games: "/alano-dt-6-games.webp",
-  earnBonus: "/alano-dt-6-earn-bonus.webp",
-  addMoney: "/alano-dt-6-add-money.webp",
-  withdraw: "/alano-dt-6-withdraw-money.webp",
-  refer: "/alano-dt-6-refer-and-earn.webp",
-  rebate: "/alano-dt-6-recharge-rebate.webp",
-  bindMail: "/alano-dt-6-bind-mail.webp",
-  og: "/feature/og-image.webp",
+  logo: "/images/aliexpress-tracking-logo.webp",
+  favicon: "/favicon.webp",
+  brandLogo: "/images/aliexpress-tracking-logo.webp",
+  banner: "/images/aliexpress-tracking-banner.webp",
+  og: "/images/og-image.webp",
   ogSquare: "/feature/og-image-square.webp",
   twitter: "/feature/twitter-card.webp",
+  website: "/images/home-website-mockup.webp",
 } as const;
 
-export const BLOG_POSTS = [
+export const ARTICLES = [
   {
-    slug: "is-alano-dt-6-safe-pakistan",
-    title: "Is Alano DT 6 Safe in Pakistan? Honest 2026 Review",
+    slug: "aliexpress-tracking-shows-no-updates-yet",
+    title: 'AliExpress Tracking Shows “No Updates Yet”? What It Means in 2026',
+    metaTitle: 'AliExpress Tracking Shows “No Updates Yet”? What to Do',
     description:
-      "Learn how Alano DT 6 handles security, payments, and fair play for Pakistani users before you download the APK.",
+      "See why AliExpress tracking says no updates yet, how long to wait after shipping, and the fastest ways to confirm your parcel was actually handed to a carrier.",
     date: "2026-07-20",
+    image: "/images/blog-no-updates-yet.webp",
   },
   {
-    slug: "create-alano-dt-6-account-and-login",
-    title: "Create Alano DT 6 Account & Login (Captcha + IP Tips)",
+    slug: "aliexpress-tracking-not-updating",
+    title: "AliExpress Tracking Not Updating? Real Causes and Fixes (2026)",
+    metaTitle: "AliExpress Tracking Not Updating? Causes & Fixes (2026)",
     description:
-      "Step-by-step Alano DT 6 registration and login guide for Pakistan, including captcha and IP limit fixes.",
-    date: "2026-07-21",
+      "Stuck on an old AliExpress tracking status? Learn the usual reasons updates freeze, when silence is normal, and what to do before opening a dispute.",
+    date: "2026-07-18",
+    image: "/images/blog-tracking-not-updating.webp",
   },
   {
-    slug: "alano-dt-6-bonuses-vip-guide",
-    title: "Alano DT 6 Bonuses & VIP Guide 2026",
+    slug: "how-to-track-your-aliexpress-order-in-2026",
+    title: "How to Track Your AliExpress Order in 2026 (Complete Guide)",
+    metaTitle: "How to Track Your AliExpress Order in 2026 | Complete Guide",
     description:
-      "Welcome spins, recharge rebates, check-ins, referrals, and VIP perks explained for Alano DT 6 players.",
-    date: "2026-07-22",
+      "A practical 2026 guide to tracking AliExpress orders: find your number, read scan events, understand carrier handoffs, and fix common delivery delays.",
+    date: "2026-07-15",
+    image: "/images/blog-track-order-2026.webp",
   },
   {
-    slug: "alano-dt-6-tips-to-play-smarter",
-    title: "Alano DT 6 Tips to Play Smarter in 2026",
+    slug: "how-to-track-your-aliexpress-order-with-aliexpresstracking-2025-guide",
+    title: "How to Track AliExpress Orders on AliExpressTracking.org",
+    metaTitle: "Track AliExpress Orders on AliExpressTracking.org | Guide",
     description:
-      "Practical Dragon Tiger and casino tips to manage bankroll and play Alano DT 6 with more control.",
-    date: "2026-07-23",
+      "Step-by-step: paste your AliExpress tracking number on aliexpresstracking.org, pick a carrier if needed, and read status, route, and timeline clearly.",
+    date: "2026-07-12",
+    image: "/images/blog-track-on-site.webp",
+  },
+  {
+    slug: "aliexpress-shipping-methods-guide",
+    title: "AliExpress Shipping Methods Compared: Standard, Saver, Premium & Express",
+    metaTitle: "AliExpress Shipping Methods Guide | Standard, Saver, Premium",
+    description:
+      "Compare AliExpress Standard, Saver, Premium, Cainiao, postal, and express options by speed, cost, tracking quality, and when each method makes sense.",
+    date: "2026-07-10",
+    image: "/images/blog-shipping-methods.webp",
   },
 ] as const;
+
+export const HOME_FAQS = [
+  {
+    q: "How long does AliExpress delivery take to the United States?",
+    a: "Economy or free shipping often takes 30–60 days. AliExpress Standard Shipping is commonly 15–35 days. Paid express couriers (DHL, FedEx, UPS) are usually 3–10 days after export.",
+  },
+  {
+    q: "Why isn’t my AliExpress tracking number working yet?",
+    a: "Most numbers stay inactive until the first physical scan. That can be 1–7 days after the seller marks the order as shipped, especially on economy routes.",
+  },
+  {
+    q: "Can I track an AliExpress package without a tracking number?",
+    a: "No. You need the logistics tracking number from My Orders, the shipping email, or the seller. An order ID alone is not enough for carrier lookup.",
+  },
+  {
+    q: "What if my package is returned to the sender?",
+    a: "Contact the seller right away with the return scan. Ask whether they will reship, refund, or need a corrected address before the buyer-protection window closes.",
+  },
+  {
+    q: "How do I track after the parcel enters my country?",
+    a: "Use a multi-carrier tracker (like this site) or your local postal site. After customs, scans often switch to USPS, Royal Mail, Pakistan Post, or another last-mile carrier.",
+  },
+  {
+    q: "Why do some sellers share fake tracking numbers?",
+    a: "A small number of sellers generate unused or recycled numbers to start the shipping clock. If there is no real first scan for a week, message the seller and prepare evidence for a dispute.",
+  },
+  {
+    q: "Tracking says delivered, but I got nothing. What now?",
+    a: "Check neighbors, building reception, and photo POD if any. Then contact the seller and open an AliExpress dispute with screenshots of the delivered status.",
+  },
+  {
+    q: "Can I upgrade shipping after the order ships?",
+    a: "Usually no. Speed is fixed once the parcel is in the logistics network. Choose Premium or express before you pay if timing matters.",
+  },
+  {
+    q: "How accurate are AliExpress estimated delivery dates?",
+    a: "They are planning ranges, not guarantees. Peak seasons, customs holds, and weather can push arrival past the on-screen estimate.",
+  },
+] as const;
+
+export const SOCIAL = {
+  facebook: "https://www.facebook.com/AliExpress/",
+  twitter: "https://x.com/AliExpress_EN?lang=en",
+  instagram: "https://www.instagram.com/aliexpress/?hl=en",
+  youtube: "https://www.youtube.com/channel/UCVOfHHHA70gyXs9aWcI1EAQ",
+} as const;
