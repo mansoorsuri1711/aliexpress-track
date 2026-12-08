@@ -203,7 +203,7 @@ export default function TrackingWidget() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search carriers (Cainiao, DHL, Yun Express…)"
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-ink focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-base text-ink focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                   autoFocus
                 />
                 <p className="mt-2 text-xs text-ink-mute">

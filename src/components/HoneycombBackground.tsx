@@ -96,15 +96,16 @@ function FlatParcel({ className }: { className?: string }) {
 }
 
 const PARCELS = [
-  { Comp: ParcelIcon, className: "absolute left-[4%] top-[14%] w-16 opacity-50 md:w-20", rotate: -12, x: 10, y: -12, dur: "7.2s", delay: "0s" },
-  { Comp: FlatParcel, className: "absolute right-[6%] top-[18%] w-14 opacity-45 md:w-[4.5rem]", rotate: 14, x: -8, y: 11, dur: "8.4s", delay: "0.4s" },
-  { Comp: ParcelIcon, className: "absolute left-[8%] bottom-[18%] w-14 opacity-40 md:w-16", rotate: 8, x: 7, y: -9, dur: "6.8s", delay: "1.1s" },
-  { Comp: FlatParcel, className: "absolute right-[5%] bottom-[22%] w-16 opacity-50 md:w-20", rotate: -10, x: -11, y: -8, dur: "9s", delay: "0.2s" },
+  // Keep parcels on the far edges so they never sit under the tracking CTA.
+  { Comp: ParcelIcon, className: "absolute left-[2%] top-[10%] w-14 opacity-35 md:left-[4%] md:top-[14%] md:w-20 md:opacity-45", rotate: -12, x: 8, y: -10, dur: "7.2s", delay: "0s" },
+  { Comp: FlatParcel, className: "absolute right-[2%] top-[12%] w-12 opacity-30 md:right-[6%] md:top-[18%] md:w-[4.5rem] md:opacity-40", rotate: 14, x: -6, y: 9, dur: "8.4s", delay: "0.4s" },
+  { Comp: ParcelIcon, className: "absolute left-[1%] bottom-[8%] w-12 opacity-28 md:left-[8%] md:bottom-[14%] md:w-16 md:opacity-35", rotate: 8, x: 5, y: -7, dur: "6.8s", delay: "1.1s" },
+  { Comp: FlatParcel, className: "absolute right-[1%] bottom-[10%] w-12 opacity-28 md:right-[5%] md:bottom-[18%] md:w-20 md:opacity-40", rotate: -10, x: -8, y: -6, dur: "9s", delay: "0.2s" },
   { Comp: ParcelIcon, className: "absolute left-[18%] top-[8%] hidden w-12 opacity-30 md:block", rotate: 18, x: 6, y: 10, dur: "7.8s", delay: "1.6s" },
   { Comp: FlatParcel, className: "absolute right-[16%] top-[10%] hidden w-12 opacity-30 lg:block", rotate: -8, x: -7, y: -11, dur: "8.8s", delay: "0.8s" },
-  { Comp: ParcelIcon, className: "absolute bottom-[10%] left-[42%] hidden w-11 opacity-25 md:block", rotate: -6, x: 9, y: -6, dur: "10s", delay: "1.3s" },
-  { Comp: FlatParcel, className: "absolute left-[2%] top-[42%] w-11 opacity-35 md:w-14", rotate: -18, x: 8, y: 8, dur: "7.4s", delay: "0.6s" },
-  { Comp: ParcelIcon, className: "absolute right-[3%] top-[44%] w-12 opacity-35 md:w-14", rotate: 16, x: -9, y: -7, dur: "8.1s", delay: "1.8s" },
+  { Comp: ParcelIcon, className: "absolute bottom-[8%] left-[42%] hidden w-11 opacity-25 md:block", rotate: -6, x: 9, y: -6, dur: "10s", delay: "1.3s" },
+  { Comp: FlatParcel, className: "absolute left-0 top-[38%] hidden w-14 opacity-30 md:block", rotate: -18, x: 6, y: 6, dur: "7.4s", delay: "0.6s" },
+  { Comp: ParcelIcon, className: "absolute right-0 top-[40%] hidden w-14 opacity-30 md:block", rotate: 16, x: -7, y: -5, dur: "8.1s", delay: "1.8s" },
 ] as const;
 
 export default function HoneycombBackground() {
@@ -135,6 +136,8 @@ export default function HoneycombBackground() {
         </div>
       ))}
 
+      {/* Soft center veil so floating parcels never look “selected” behind the CTA */}
+      <div className="absolute inset-[12%_8%] rounded-[40%] bg-teal-900/25 blur-2xl md:inset-[18%_16%]" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-teal-950/30 to-transparent" />
     </div>
   );

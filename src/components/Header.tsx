@@ -124,10 +124,10 @@ export default function Header() {
       : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-40">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-2.5 group" aria-label={`${BRAND.name} home`}>
-          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg shadow-sm ring-1 ring-slate-200">
+          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg shadow-sm ring-1 ring-white/60">
             <Image
               src={IMAGES.logo}
               alt={`${BRAND.name} logo`}
@@ -163,7 +163,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink hover:bg-slate-100 lg:hidden focus-ring"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink hover:bg-white/50 lg:hidden focus-ring"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
