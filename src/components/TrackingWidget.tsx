@@ -5,6 +5,7 @@ import {
   useDeferredValue,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useTransition,
 } from "react";
@@ -35,6 +36,9 @@ export type TrackingResult = {
   sync_time?: string;
 };
 
+const ALL_SORTED = sortCarriersForPicker(CARRIERS);
+const CARRIER_PAGE_SIZE = 40;
+
 function CarrierLogo({ code, size = 28, name }: { code: string; name?: string; size?: number }) {
   const [src, setSrc] = useState(() => carrierLogoUrl(code, name));
 
@@ -51,6 +55,7 @@ function CarrierLogo({ code, size = 28, name }: { code: string; name?: string; s
       className="rounded object-contain bg-white"
       style={{ width: size, height: size }}
       loading="lazy"
+      decoding="async"
       onError={() => setSrc(carrierLogoFallback(code, name))}
     />
   );
@@ -69,6 +74,10 @@ export default function TrackingWidget() {
   const [, startTransition] = useTransition();
   const [mounted, setMounted] = useState(false);
   const [showAllEvents, setShowAllEvents] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(CARRIER_PAGE_SIZE);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -91,27 +100,87 @@ export default function TrackingWidget() {
 
   useEffect(() => {
     if (!modalOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
+    const { body, documentElement } = document;
+    const scrollY = window.scrollY;
+    const prev = {
+      bodyOverflow: body.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
+      htmlOverflow: documentElement.style.overflow,
+      htmlOverscroll: documentElement.style.overscrollBehavior,
+    };
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    documentElement.style.overflow = "hidden";
+    documentElement.style.overscrollBehavior = "none";
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setModalOpen(false);
     };
     window.addEventListener("keydown", onKey);
+
+    const focusId = window.setTimeout(() => {
+      searchInputRef.current?.focus({ preventScroll: true });
+    }, 120);
+
     return () => {
-      document.body.style.overflow = prev;
+      window.clearTimeout(focusId);
+      body.style.overflow = prev.bodyOverflow;
+      body.style.position = prev.bodyPosition;
+      body.style.top = prev.bodyTop;
+      body.style.left = prev.bodyLeft;
+      body.style.right = prev.bodyRight;
+      body.style.width = prev.bodyWidth;
+      documentElement.style.overflow = prev.htmlOverflow;
+      documentElement.style.overscrollBehavior = prev.htmlOverscroll;
       window.removeEventListener("keydown", onKey);
+      window.scrollTo(0, scrollY);
     };
   }, [modalOpen]);
 
   const filtered = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
-    const base = q
-      ? CARRIERS.filter(
-          (c) => c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
-        )
-      : CARRIERS;
-    return sortCarriersForPicker(base);
+    if (!q) return ALL_SORTED;
+    return sortCarriersForPicker(
+      CARRIERS.filter(
+        (c) => c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
+      )
+    );
   }, [deferredSearch]);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    setVisibleCount(CARRIER_PAGE_SIZE);
+    listRef.current?.scrollTo({ top: 0 });
+  }, [modalOpen, deferredSearch]);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const node = loadMoreRef.current;
+    const root = listRef.current;
+    if (!node || !root) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        setVisibleCount((count) => Math.min(count + CARRIER_PAGE_SIZE, filtered.length));
+      },
+      { root, rootMargin: "120px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [modalOpen, filtered.length, visibleCount]);
+
+  const visibleCarriers = filtered.slice(0, visibleCount);
 
   async function trackPackage(e?: FormEvent) {
     e?.preventDefault();
@@ -173,17 +242,20 @@ export default function TrackingWidget() {
     mounted && modalOpen
       ? createPortal(
           <div
-            className="fixed inset-0 z-[2147483646] flex items-end justify-center bg-ink/55 p-0 sm:items-center sm:p-4"
+            className="fixed inset-0 z-[2147483646] flex items-end justify-center overflow-hidden overscroll-none bg-ink/55 p-0 sm:items-center sm:p-4"
             onClick={() => setModalOpen(false)}
+            onTouchMove={(e) => {
+              if (e.target === e.currentTarget) e.preventDefault();
+            }}
             role="dialog"
             aria-modal="true"
             aria-labelledby="carrier-modal-title"
           >
             <div
-              className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-t-2xl bg-white shadow-lift sm:max-h-[85vh] sm:rounded-2xl"
+              className="flex max-h-[min(90dvh,90vh)] w-full max-w-2xl flex-col rounded-t-2xl bg-white shadow-lift sm:max-h-[85vh] sm:rounded-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3.5">
+              <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-4 py-3.5">
                 <h3 id="carrier-modal-title" className="font-display text-lg font-bold text-ink">
                   Choose carrier
                 </h3>
@@ -197,14 +269,18 @@ export default function TrackingWidget() {
                 </button>
               </div>
 
-              <div className="border-b border-slate-100 px-4 py-3">
+              <div className="shrink-0 border-b border-slate-100 px-4 py-3">
                 <input
+                  ref={searchInputRef}
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search carriers (Cainiao, DHL, Yun Express…)"
                   className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-base text-ink focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
-                  autoFocus
+                  enterKeyHint="search"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
                 />
                 <p className="mt-2 text-xs text-ink-mute">
                   {filtered.length} carrier{filtered.length === 1 ? "" : "s"}
@@ -212,36 +288,49 @@ export default function TrackingWidget() {
                 </p>
               </div>
 
-              <div className="flex-1 overflow-y-auto overscroll-contain p-3">
+              <div
+                ref={listRef}
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 [-webkit-overflow-scrolling:touch]"
+              >
                 {filtered.length === 0 ? (
                   <p className="px-3 py-10 text-center text-sm text-ink-mute">No carriers found</p>
                 ) : (
-                  <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                    {filtered.map((c) => {
-                      const selected = carrier?.code === c.code;
-                      return (
-                        <li key={c.code}>
-                          <button
-                            type="button"
-                            onClick={() => selectCarrier(c)}
-                            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                              selected
-                                ? "bg-teal-100 ring-1 ring-teal-300"
-                                : "hover:bg-teal-50"
-                            }`}
-                          >
-                            <CarrierLogo code={c.code} name={c.name} size={32} />
-                            <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
-                              {c.name}
-                            </span>
-                            {selected && (
-                              <span className="text-xs font-semibold text-teal-800">Selected</span>
-                            )}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <>
+                    <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                      {visibleCarriers.map((c) => {
+                        const selected = carrier?.code === c.code;
+                        return (
+                          <li key={c.code}>
+                            <button
+                              type="button"
+                              onClick={() => selectCarrier(c)}
+                              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ${
+                                selected
+                                  ? "bg-teal-100 ring-1 ring-teal-300"
+                                  : "active:bg-teal-50"
+                              }`}
+                            >
+                              <CarrierLogo code={c.code} name={c.name} size={32} />
+                              <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
+                                {c.name}
+                              </span>
+                              {selected && (
+                                <span className="text-xs font-semibold text-teal-800">Selected</span>
+                              )}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    {visibleCount < filtered.length ? (
+                      <div
+                        ref={loadMoreRef}
+                        className="flex items-center justify-center py-4 text-xs font-medium text-ink-mute"
+                      >
+                        Loading more…
+                      </div>
+                    ) : null}
+                  </>
                 )}
               </div>
             </div>
