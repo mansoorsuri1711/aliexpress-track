@@ -126,13 +126,13 @@ export default function ArticlePage({
           </div>
 
           <div className="mx-auto max-w-4xl px-4 pb-10 md:px-6 md:pb-12">
-            <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-soft">
+            <div className="relative aspect-[1200/630] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-soft">
               <Image
                 src={article.image}
                 alt={article.title}
                 fill
                 priority
-                className="object-cover"
+                className="object-contain"
                 sizes="(max-width:1024px) 100vw, 896px"
               />
             </div>
@@ -155,12 +155,12 @@ export default function ArticlePage({
                     href={`/${a.slug}`}
                     className="group block overflow-hidden rounded-2xl border border-slate-200 bg-paper transition hover:border-teal-200 hover:shadow-soft"
                   >
-                    <div className="relative aspect-[16/9]">
+                    <div className="relative aspect-[1200/630] overflow-hidden bg-slate-100">
                       <Image
                         src={a.image}
                         alt=""
                         fill
-                        className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                        className="object-contain transition duration-500 group-hover:scale-[1.03]"
                         sizes="(max-width:768px) 100vw, 33vw"
                       />
                     </div>

@@ -45,12 +45,12 @@ export default function BlogCategoryPage() {
               className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-teal-200 hover:shadow-soft"
             >
               <Link href={`/${a.slug}`} className="block">
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                <div className="relative aspect-[1200/630] overflow-hidden bg-slate-100">
                   <Image
                     src={a.image}
                     alt={a.title}
                     fill
-                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                    className="object-contain transition duration-500 group-hover:scale-[1.03]"
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
                 </div>

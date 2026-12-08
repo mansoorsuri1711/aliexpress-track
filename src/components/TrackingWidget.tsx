@@ -273,7 +273,7 @@ export default function TrackingWidget() {
           <button
             type="submit"
             disabled={loading}
-            className="flex shrink-0 items-center justify-center bg-coral px-5 text-white transition hover:bg-coral-dark disabled:opacity-70 focus-ring"
+            className="flex shrink-0 items-center justify-center bg-[#E62D02] px-5 text-white transition hover:bg-[#C42602] disabled:opacity-70 focus-ring"
             aria-label="Track package"
           >
             {loading ? (
@@ -291,7 +291,7 @@ export default function TrackingWidget() {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-coral px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-md transition hover:bg-coral-dark focus-ring"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#FD9900] px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-md transition hover:bg-[#E08800] focus-ring"
             >
               Choose Carrier
             </button>

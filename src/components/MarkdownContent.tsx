@@ -76,12 +76,12 @@ const components: Components = {
     return (
       <figure className="prose-figure">
         {isLocal ? (
-          <span className="relative block aspect-[16/9] w-full overflow-hidden">
+          <span className="relative block aspect-[1200/630] w-full overflow-hidden bg-slate-100">
             <Image
               src={src}
               alt={alt || ""}
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(max-width:768px) 100vw, 760px"
             />
           </span>

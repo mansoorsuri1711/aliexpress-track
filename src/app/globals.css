@@ -43,6 +43,27 @@ footer {
   background: linear-gradient(145deg, #0a5c66 0%, #0e7a86 42%, #14a3b0 100%);
 }
 
+@keyframes parcel-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: var(--float-x, 8px) var(--float-y, -10px);
+  }
+}
+
+.parcel-float {
+  animation: parcel-float var(--float-dur, 8s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parcel-float {
+    animation: none;
+  }
+}
+
 .section-kicker {
   @apply mb-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-700;
 }

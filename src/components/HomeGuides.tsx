@@ -20,15 +20,14 @@ export default function HomeGuides() {
               href={`/${a.slug}`}
               className="group block overflow-hidden rounded-2xl border border-slate-200 bg-paper shadow-sm transition hover:-translate-y-1 hover:border-teal-200 hover:shadow-soft"
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-[1200/630] overflow-hidden bg-slate-100">
                 <Image
                   src={a.image}
                   alt={a.title}
                   fill
-                  className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                  className="object-contain transition duration-500 group-hover:scale-[1.03]"
                   sizes="(max-width:768px) 100vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/35 to-transparent opacity-60" />
               </div>
               <div className="p-5">
                 <h3 className="font-display text-lg font-semibold text-ink group-hover:text-teal-800 line-clamp-2">
