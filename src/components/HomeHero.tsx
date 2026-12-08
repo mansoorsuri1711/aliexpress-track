@@ -5,10 +5,10 @@ import { AFFILIATE_URL, IMAGES } from "@/lib/siteConfig";
 
 export default function HomeHero() {
   return (
-    <section className="hero-gradient relative min-h-[calc(100dvh-4rem-1px)] overflow-hidden text-white">
+    <section className="hero-gradient relative min-h-[calc(100svh-4rem-1px)] overflow-hidden text-white">
       <HoneycombBackground />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-4rem-1px)] max-w-4xl flex-col items-center justify-center px-4 py-12 text-center md:px-6 md:py-16">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem-1px)] max-w-4xl flex-col items-center justify-center px-4 py-12 text-center md:px-6 md:py-16">
         <Image
           src={IMAGES.brandLogo}
           alt="AliExpress Tracking logo"
