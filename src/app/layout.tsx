@@ -163,7 +163,7 @@ export default function RootLayout({
       </head>
       <body className={`${body.className} antialiased bg-paper text-ink min-h-screen flex flex-col`} suppressHydrationWarning>
         <Header />
-        <main className="relative flex-1">{children}</main>
+        <main className="relative flex-1 pt-[5.25rem]">{children}</main>
         <Footer />
         <ScrollToTopWrapper />
         <WebVitalsTracker />

@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { BRAND, IMAGES, ROUTES } from "@/lib/siteConfig";
 
 const navLinks = [
-  { href: ROUTES.home, label: "AliExpress Tracking" },
+  { href: ROUTES.home, label: "Home" },
   { href: ROUTES.blog, label: "Blog" },
   { href: ROUTES.about, label: "About Us" },
   { href: ROUTES.contact, label: "Contact Us" },
@@ -55,19 +55,19 @@ export default function Header() {
     mounted && open
       ? createPortal(
           <div
-            className="fixed inset-0 z-[100] flex flex-col bg-white lg:hidden"
+            className="fixed inset-0 z-[100] flex flex-col bg-white/95 backdrop-blur-xl lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
           >
-            <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 px-4">
+            <div className="flex h-16 shrink-0 items-center justify-between px-4">
               <Link
                 href="/"
                 className="flex min-w-0 items-center gap-2.5"
                 aria-label={`${BRAND.name} home`}
                 onClick={() => setOpen(false)}
               >
-                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg shadow-sm ring-1 ring-slate-200">
+                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full shadow-sm ring-1 ring-black/5">
                   <Image
                     src={IMAGES.logo}
                     alt={`${BRAND.name} logo`}
@@ -76,13 +76,14 @@ export default function Header() {
                     className="object-cover"
                   />
                 </span>
-                <span className="truncate font-display text-lg font-bold tracking-tight text-ink">
-                  {BRAND.name}
+                <span className="truncate font-display text-lg font-bold tracking-tight">
+                  <span className="text-[#E62D02]">AliExpress</span>{" "}
+                  <span className="text-ink">Tracking</span>
                 </span>
               </Link>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink hover:bg-slate-100 focus-ring"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-slate-100 focus-ring"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
               >
@@ -98,10 +99,10 @@ export default function Header() {
                   key={href}
                   href={href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-xl px-4 py-3.5 text-base font-semibold transition ${
+                  className={`rounded-full px-4 py-3.5 text-base font-semibold transition ${
                     isActive(href)
-                      ? "bg-teal-100 text-teal-900"
-                      : "text-ink hover:bg-slate-50"
+                      ? "bg-slate-100 text-ink"
+                      : "text-ink-soft hover:bg-slate-50 hover:text-ink"
                   }`}
                 >
                   {label}
@@ -109,11 +110,11 @@ export default function Header() {
               ))}
             </nav>
 
-            <div className="shrink-0 border-t border-slate-200/80 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="shrink-0 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <Link
                 href="/#tracking-number"
                 onClick={() => setOpen(false)}
-                className="flex w-full items-center justify-center rounded-xl bg-[#E62D02] px-4 py-3.5 text-base font-bold uppercase tracking-wide text-white shadow-md transition hover:bg-[#C42602] focus-ring"
+                className="flex w-full items-center justify-center rounded-full bg-[#E62D02] px-4 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-[#C42602] focus-ring"
               >
                 Track
               </Link>
@@ -124,60 +125,74 @@ export default function Header() {
       : null;
 
   return (
-    <header className="site-header sticky top-0 z-40">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:px-6">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5 group" aria-label={`${BRAND.name} home`}>
-          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg shadow-sm ring-1 ring-white/60">
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-4 md:pt-4">
+      <div className="site-header mx-auto flex h-[3.75rem] max-w-6xl items-center gap-2 rounded-full px-2.5 pl-3 sm:gap-3 sm:px-3 md:h-16 md:pl-4 md:pr-3">
+        <Link
+          href="/"
+          className="flex min-w-0 shrink-0 items-center gap-2.5 group"
+          aria-label={`${BRAND.name} home`}
+        >
+          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full shadow-sm ring-1 ring-black/5 md:h-10 md:w-10">
             <Image
               src={IMAGES.logo}
               alt={`${BRAND.name} logo`}
-              width={36}
-              height={36}
+              width={40}
+              height={40}
               className="object-cover"
               priority
             />
           </span>
-          <span className="truncate font-display text-lg font-bold tracking-tight text-ink group-hover:text-teal-800 transition-colors md:text-xl">
-            {BRAND.name}
+          <span className="truncate font-display text-[0.95rem] font-bold tracking-tight md:text-lg">
+            <span className="text-[#E62D02] transition-colors group-hover:text-[#C42602]">AliExpress</span>{" "}
+            <span className="text-ink">Tracking</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav
+          className="mx-2 hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex"
+          aria-label="Primary"
+        >
           {navLinks.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
-              className={`relative pb-0.5 text-sm font-semibold transition-colors ${
-                isActive(href) ? "text-teal-800" : "text-ink-soft hover:text-teal-700"
+              className={`rounded-full px-3 py-2 text-[13px] font-semibold transition-colors ${
+                isActive(href)
+                  ? "bg-slate-100 text-ink"
+                  : "text-slate-500 hover:bg-slate-50 hover:text-ink"
               }`}
             >
               {label}
-              <span
-                className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-coral transition-all duration-300 ${
-                  isActive(href) ? "w-full" : "w-0"
-                }`}
-              />
             </Link>
           ))}
         </nav>
 
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink hover:bg-white/50 lg:hidden focus-ring"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? (
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
-        </button>
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-0">
+          <Link
+            href="/#tracking-number"
+            className="hidden items-center justify-center rounded-full bg-[#E62D02] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#C42602] focus-ring xl:inline-flex"
+          >
+            Track
+          </Link>
+
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-slate-100 xl:hidden focus-ring"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? (
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
       {mobileMenu}
