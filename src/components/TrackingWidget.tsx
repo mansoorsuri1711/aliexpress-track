@@ -76,7 +76,6 @@ export default function TrackingWidget() {
   const [showAllEvents, setShowAllEvents] = useState(false);
   const [visibleCount, setVisibleCount] = useState(CARRIER_PAGE_SIZE);
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const trackingInputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
@@ -87,48 +86,6 @@ export default function TrackingWidget() {
   useEffect(() => {
     setShowAllEvents(false);
   }, [trackedNumber]);
-
-  // Keep the tracking field from jumping the page when any mobile keyboard opens
-  useEffect(() => {
-    const input = trackingInputRef.current;
-    if (!input) return;
-
-    const isMobileView = () => window.matchMedia("(max-width: 767px)").matches;
-
-    let pinnedY = 0;
-    let timers: number[] = [];
-
-    const pinScroll = () => {
-      if (!isMobileView()) return;
-      if (window.scrollY > pinnedY) {
-        window.scrollTo({ top: pinnedY, left: 0, behavior: "auto" });
-      }
-    };
-
-    const onFocus = () => {
-      if (!isMobileView()) return;
-      pinnedY = window.scrollY;
-      pinScroll();
-      timers = [50, 150, 350].map((ms) => window.setTimeout(pinScroll, ms));
-      window.visualViewport?.addEventListener("resize", pinScroll);
-      window.visualViewport?.addEventListener("scroll", pinScroll);
-    };
-
-    const onBlur = () => {
-      timers.forEach((id) => window.clearTimeout(id));
-      timers = [];
-      window.visualViewport?.removeEventListener("resize", pinScroll);
-      window.visualViewport?.removeEventListener("scroll", pinScroll);
-    };
-
-    input.addEventListener("focus", onFocus);
-    input.addEventListener("blur", onBlur);
-    return () => {
-      onBlur();
-      input.removeEventListener("focus", onFocus);
-      input.removeEventListener("blur", onBlur);
-    };
-  }, []);
 
   useEffect(() => {
     if (!result) return;
@@ -390,7 +347,6 @@ export default function TrackingWidget() {
             Enter tracking number
           </label>
           <input
-            ref={trackingInputRef}
             id="tracking-number"
             type="text"
             value={trackingNumber}
@@ -401,11 +357,6 @@ export default function TrackingWidget() {
             placeholder="Enter tracking number"
             required
             autoComplete="off"
-            autoCapitalize="characters"
-            autoCorrect="off"
-            spellCheck={false}
-            enterKeyHint="search"
-            inputMode="text"
             className="min-w-0 flex-1 border-0 bg-transparent px-5 py-4 text-base text-ink placeholder:text-slate-400 focus:outline-none focus:ring-0"
           />
           <button

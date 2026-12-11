@@ -31,7 +31,6 @@ export const viewport: Viewport = {
   userScalable: true,
   themeColor: "#0A5C66",
   viewportFit: "cover",
-  interactiveWidget: "resizes-content",
 };
 
 export const metadata: Metadata = {
