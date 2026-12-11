@@ -88,7 +88,7 @@ export default function TrackingWidget() {
     setShowAllEvents(false);
   }, [trackedNumber]);
 
-  // Keep mobile keyboard from shoving the page without position:fixed (that blanks scroll)
+  // Freeze page scroll on mobile focus so the keyboard cannot shove the hero up
   useEffect(() => {
     const input = trackingInputRef.current;
     if (!input) return;
@@ -97,25 +97,25 @@ export default function TrackingWidget() {
     const { body, documentElement } = document;
     let scrollY = 0;
     let locked = false;
-    let timers: number[] = [];
-    let prev = { htmlOverflow: "", bodyOverflow: "" };
-
-    const pinScroll = () => {
-      if (window.scrollY !== scrollY) {
-        window.scrollTo({ top: scrollY, left: 0, behavior: "auto" });
-      }
+    let prev = {
+      bodyOverflow: "",
+      bodyPosition: "",
+      bodyTop: "",
+      bodyLeft: "",
+      bodyRight: "",
+      bodyWidth: "",
     };
 
     const unlock = () => {
       if (!locked) return;
       locked = false;
       documentElement.classList.remove("tracking-focus");
-      documentElement.style.overflow = prev.htmlOverflow;
       body.style.overflow = prev.bodyOverflow;
-      timers.forEach((id) => window.clearTimeout(id));
-      timers = [];
-      window.visualViewport?.removeEventListener("resize", pinScroll);
-      window.visualViewport?.removeEventListener("scroll", pinScroll);
+      body.style.position = prev.bodyPosition;
+      body.style.top = prev.bodyTop;
+      body.style.left = prev.bodyLeft;
+      body.style.right = prev.bodyRight;
+      body.style.width = prev.bodyWidth;
       window.scrollTo({ top: scrollY, left: 0, behavior: "auto" });
     };
 
@@ -124,16 +124,20 @@ export default function TrackingWidget() {
       locked = true;
       scrollY = window.scrollY;
       prev = {
-        htmlOverflow: documentElement.style.overflow,
         bodyOverflow: body.style.overflow,
+        bodyPosition: body.style.position,
+        bodyTop: body.style.top,
+        bodyLeft: body.style.left,
+        bodyRight: body.style.right,
+        bodyWidth: body.style.width,
       };
       documentElement.classList.add("tracking-focus");
-      documentElement.style.overflow = "hidden";
       body.style.overflow = "hidden";
-      pinScroll();
-      timers = [50, 150, 350].map((ms) => window.setTimeout(pinScroll, ms));
-      window.visualViewport?.addEventListener("resize", pinScroll);
-      window.visualViewport?.addEventListener("scroll", pinScroll);
+      body.style.position = "fixed";
+      body.style.top = `-${scrollY}px`;
+      body.style.left = "0";
+      body.style.right = "0";
+      body.style.width = "100%";
     };
 
     const onFocus = () => lock();

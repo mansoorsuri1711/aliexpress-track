@@ -125,73 +125,75 @@ export default function Header() {
       : null;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-4 md:pt-4">
-      <div className="site-header mx-auto flex h-[3.75rem] max-w-6xl items-center gap-2 rounded-full px-2.5 pl-3 sm:gap-3 sm:px-3 md:h-16 md:pl-4 md:pr-3">
-        <Link
-          href="/"
-          className="flex min-w-0 shrink-0 items-center gap-2.5 group"
-          aria-label={`${BRAND.name} home`}
-        >
-          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full shadow-sm ring-1 ring-black/5 md:h-10 md:w-10">
-            <Image
-              src={IMAGES.logo}
-              alt={`${BRAND.name} logo`}
-              width={40}
-              height={40}
-              className="object-cover"
-              priority
-            />
-          </span>
-          <span className="truncate font-display text-[0.95rem] font-bold tracking-tight md:text-lg">
-            <span className="text-[#E62D02] transition-colors group-hover:text-[#C42602]">AliExpress</span>{" "}
-            <span className="text-ink">Tracking</span>
-          </span>
-        </Link>
-
-        <nav
-          className="mx-2 hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex"
-          aria-label="Primary"
-        >
-          {navLinks.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`rounded-full px-3 py-2 text-[13px] font-semibold transition-colors ${
-                isActive(href)
-                  ? "bg-slate-100 text-ink"
-                  : "text-slate-500 hover:bg-slate-50 hover:text-ink"
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-0">
+    <header className="sticky top-0 z-40 h-0 overflow-visible">
+      <div className="absolute inset-x-0 top-0 px-3 pt-3 md:px-4 md:pt-4">
+        <div className="site-header mx-auto flex h-[3.75rem] max-w-6xl items-center gap-2 rounded-full px-2.5 pl-3 sm:gap-3 sm:px-3 md:h-16 md:pl-4 md:pr-3">
           <Link
-            href="/#tracking-number"
-            className="hidden items-center justify-center rounded-full bg-[#E62D02] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#C42602] focus-ring xl:inline-flex"
+            href="/"
+            className="flex min-w-0 shrink-0 items-center gap-2.5 group"
+            aria-label={`${BRAND.name} home`}
           >
-            Track
+            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full shadow-sm ring-1 ring-black/5 md:h-10 md:w-10">
+              <Image
+                src={IMAGES.logo}
+                alt={`${BRAND.name} logo`}
+                width={40}
+                height={40}
+                className="object-cover"
+                priority
+              />
+            </span>
+            <span className="truncate font-display text-[0.95rem] font-bold tracking-tight md:text-lg">
+              <span className="text-[#E62D02] transition-colors group-hover:text-[#C42602]">AliExpress</span>{" "}
+              <span className="text-ink">Tracking</span>
+            </span>
           </Link>
 
-          <button
-            type="button"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-slate-100 xl:hidden focus-ring"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+          <nav
+            className="mx-2 hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex"
+            aria-label="Primary"
           >
-            {open ? (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
+            {navLinks.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className={`rounded-full px-3 py-2 text-[13px] font-semibold transition-colors ${
+                  isActive(href)
+                    ? "bg-slate-100 text-ink"
+                    : "text-slate-500 hover:bg-slate-50 hover:text-ink"
+                }`}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-0">
+            <Link
+              href="/#tracking-number"
+              className="hidden items-center justify-center rounded-full bg-[#E62D02] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#C42602] focus-ring xl:inline-flex"
+            >
+              Track
+            </Link>
+
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-slate-100 xl:hidden focus-ring"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? (
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
