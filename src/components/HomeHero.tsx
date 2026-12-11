@@ -8,7 +8,7 @@ export default function HomeHero() {
     <section className="hero-gradient relative -mt-[5.25rem] min-h-svh overflow-hidden pt-[5.25rem] text-white">
       <HoneycombBackground />
 
-      <div className="hero-inner relative z-10 mx-auto flex min-h-[calc(100svh-5.25rem)] max-w-4xl flex-col items-center justify-center px-4 py-12 text-center max-md:-translate-y-10 md:px-6 md:py-16 md:translate-y-0">
+      <div className="hero-inner relative z-10 mx-auto flex min-h-[calc(100svh-5.25rem)] max-w-4xl flex-col items-center justify-center px-4 py-12 text-center md:px-6 md:py-16">
         <Image
           src={IMAGES.brandLogo}
           alt="AliExpress Tracking logo"
