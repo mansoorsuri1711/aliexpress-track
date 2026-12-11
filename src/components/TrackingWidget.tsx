@@ -39,6 +39,24 @@ export type TrackingResult = {
 const ALL_SORTED = sortCarriersForPicker(CARRIERS);
 const CARRIER_PAGE_SIZE = 40;
 
+function isDeliveredText(value?: string) {
+  return /delivered/i.test(value || "");
+}
+
+function CheckIcon({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 12 12" fill="none" aria-hidden>
+      <path
+        d="M2.4 6.2 4.7 8.6 9.6 3.4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function CarrierLogo({ code, size = 28, name }: { code: string; name?: string; size?: number }) {
   const [src, setSrc] = useState(() => carrierLogoUrl(code, name));
 
@@ -429,14 +447,19 @@ export default function TrackingWidget() {
                   {trackedNumber}
                 </p>
                 <p
-                  className={`mt-1 font-display text-xl font-extrabold leading-tight ${
-                    /delivered/i.test(result.status || "")
+                  className={`mt-1 flex items-center gap-2 font-display text-xl font-extrabold leading-tight ${
+                    isDeliveredText(result.status)
                       ? "text-emerald-600"
                       : /out for delivery|transit|shipped|picked/i.test(result.status || "")
                         ? "text-teal-700"
                         : "text-ink"
                   }`}
                 >
+                  {isDeliveredText(result.status) ? (
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+                      <CheckIcon className="h-3.5 w-3.5" />
+                    </span>
+                  ) : null}
                   {result.status || "Status unknown"}
                 </p>
               </div>
@@ -497,22 +520,36 @@ export default function TrackingWidget() {
               >
                 {(showAllEvents ? result.events : result.events.slice(0, 4)).map((ev, i) => {
                   const isLatest = i === 0;
+                  const isDelivered = isDeliveredText(ev.status) || isDeliveredText(ev.description);
                   return (
                     <li
                       key={`${ev.date}-${i}`}
                       className="relative flex gap-2.5 border-l-2 border-slate-100 py-1.5 pl-3 first:pt-0 last:pb-0"
                       style={{ marginLeft: 5 }}
                     >
-                      <span
-                        className={`absolute -left-[5px] top-2.5 h-2 w-2 rounded-full ${
-                          isLatest ? "bg-coral ring-2 ring-coral/25" : "bg-slate-300"
-                        }`}
-                        aria-hidden
-                      />
+                      {isDelivered ? (
+                        <span
+                          className="absolute -left-[9px] top-[7px] flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-white"
+                          aria-hidden
+                        >
+                          <CheckIcon className="h-2.5 w-2.5" />
+                        </span>
+                      ) : (
+                        <span
+                          className={`absolute -left-[5px] top-2.5 h-2 w-2 rounded-full ${
+                            isLatest ? "bg-coral ring-2 ring-coral/25" : "bg-slate-300"
+                          }`}
+                          aria-hidden
+                        />
+                      )}
                       <div className="min-w-0 flex-1">
                         <p
                           className={`text-[13px] leading-snug ${
-                            isLatest ? "font-semibold text-ink" : "font-medium text-ink-soft"
+                            isDelivered
+                              ? "font-semibold text-emerald-700"
+                              : isLatest
+                                ? "font-semibold text-ink"
+                                : "font-medium text-ink-soft"
                           }`}
                         >
                           {ev.status || ev.description || "Update"}
