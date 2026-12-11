@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--paper);
 }
 
 body {
@@ -29,10 +30,6 @@ body {
 img {
   max-width: 100%;
   height: auto;
-}
-
-footer {
-  contain: layout;
 }
 
 * {
@@ -66,7 +63,7 @@ footer {
   animation-delay: var(--float-delay, 0s);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .parcel-float {
     animation: none;
   }

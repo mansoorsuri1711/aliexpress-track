@@ -14,6 +14,7 @@ const display = Outfit({
   display: "swap",
   variable: "--font-display",
   preload: true,
+  adjustFontFallback: true,
 });
 
 const body = Source_Sans_3({
@@ -22,6 +23,7 @@ const body = Source_Sans_3({
   display: "swap",
   variable: "--font-body",
   preload: true,
+  adjustFontFallback: true,
 });
 
 export const viewport: Viewport = {

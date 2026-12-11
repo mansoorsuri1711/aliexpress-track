@@ -95,8 +95,8 @@ export default function HoneycombBackground() {
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       <div className="absolute inset-0 hero-gradient" />
 
-      <div className="absolute -right-24 top-0 h-64 w-64 rounded-full bg-white/8 blur-3xl" />
-      <div className="absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-teal-950/25 blur-3xl" />
+      <div className="absolute -right-24 top-0 hidden h-64 w-64 rounded-full bg-white/8 blur-3xl md:block" />
+      <div className="absolute -bottom-28 -left-24 hidden h-80 w-80 rounded-full bg-teal-950/25 blur-3xl md:block" />
 
       {PARCELS.map(({ Comp, className, rotate, x, y, dur, delay }, i) => (
         <div

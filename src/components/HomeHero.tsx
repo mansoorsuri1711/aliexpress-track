@@ -15,7 +15,7 @@ export default function HomeHero() {
           width={88}
           height={88}
           priority
-          className="mb-5 drop-shadow-lg"
+          className="mb-5 h-[88px] w-[88px] drop-shadow-lg"
         />
 
         <h1 className="font-display text-4xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl md:text-6xl">
