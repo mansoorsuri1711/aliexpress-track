@@ -43,6 +43,21 @@ footer {
   background: linear-gradient(145deg, #0a5c66 0%, #0e7a86 42%, #14a3b0 100%);
 }
 
+/* Mobile keyboard: lock scroll and lift the tool into the visible area */
+@media (max-width: 767px) {
+  html.tracking-focus,
+  html.tracking-focus body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  html.tracking-focus .hero-inner {
+    justify-content: flex-start !important;
+    padding-top: 0.25rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+}
+
 .site-header {
   border: 1px solid rgba(15, 23, 42, 0.06);
   background: #ffffff;

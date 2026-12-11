@@ -88,43 +88,65 @@ export default function TrackingWidget() {
     setShowAllEvents(false);
   }, [trackedNumber]);
 
-  // Keep the tracking field from jumping the page when any mobile keyboard opens
+  // Freeze page scroll on mobile focus so the keyboard cannot shove the hero up
   useEffect(() => {
     const input = trackingInputRef.current;
     if (!input) return;
 
     const isMobileView = () => window.matchMedia("(max-width: 767px)").matches;
-
-    let pinnedY = 0;
-    let timers: number[] = [];
-
-    const pinScroll = () => {
-      if (!isMobileView()) return;
-      if (window.scrollY > pinnedY) {
-        window.scrollTo({ top: pinnedY, left: 0, behavior: "auto" });
-      }
+    const { body, documentElement } = document;
+    let scrollY = 0;
+    let locked = false;
+    let prev = {
+      bodyOverflow: "",
+      bodyPosition: "",
+      bodyTop: "",
+      bodyLeft: "",
+      bodyRight: "",
+      bodyWidth: "",
     };
 
-    const onFocus = () => {
-      if (!isMobileView()) return;
-      pinnedY = window.scrollY;
-      pinScroll();
-      timers = [50, 150, 350].map((ms) => window.setTimeout(pinScroll, ms));
-      window.visualViewport?.addEventListener("resize", pinScroll);
-      window.visualViewport?.addEventListener("scroll", pinScroll);
+    const unlock = () => {
+      if (!locked) return;
+      locked = false;
+      documentElement.classList.remove("tracking-focus");
+      body.style.overflow = prev.bodyOverflow;
+      body.style.position = prev.bodyPosition;
+      body.style.top = prev.bodyTop;
+      body.style.left = prev.bodyLeft;
+      body.style.right = prev.bodyRight;
+      body.style.width = prev.bodyWidth;
+      window.scrollTo({ top: scrollY, left: 0, behavior: "auto" });
     };
 
-    const onBlur = () => {
-      timers.forEach((id) => window.clearTimeout(id));
-      timers = [];
-      window.visualViewport?.removeEventListener("resize", pinScroll);
-      window.visualViewport?.removeEventListener("scroll", pinScroll);
+    const lock = () => {
+      if (locked || !isMobileView()) return;
+      locked = true;
+      scrollY = window.scrollY;
+      prev = {
+        bodyOverflow: body.style.overflow,
+        bodyPosition: body.style.position,
+        bodyTop: body.style.top,
+        bodyLeft: body.style.left,
+        bodyRight: body.style.right,
+        bodyWidth: body.style.width,
+      };
+      documentElement.classList.add("tracking-focus");
+      body.style.overflow = "hidden";
+      body.style.position = "fixed";
+      body.style.top = `-${scrollY}px`;
+      body.style.left = "0";
+      body.style.right = "0";
+      body.style.width = "100%";
     };
+
+    const onFocus = () => lock();
+    const onBlur = () => unlock();
 
     input.addEventListener("focus", onFocus);
     input.addEventListener("blur", onBlur);
     return () => {
-      onBlur();
+      unlock();
       input.removeEventListener("focus", onFocus);
       input.removeEventListener("blur", onBlur);
     };
