@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--paper);
 }
 
 body {
@@ -31,9 +32,6 @@ img {
   height: auto;
 }
 
-footer {
-  contain: layout;
-}
 
 * {
   font-family: inherit;
@@ -81,7 +79,7 @@ footer {
   animation-delay: var(--float-delay, 0s);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .parcel-float {
     animation: none;
   }
