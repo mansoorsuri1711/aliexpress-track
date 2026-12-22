@@ -10,7 +10,7 @@ export const BRAND = {
   twitter: "@AliExpress_EN",
   tagline: "Quickly Track Your Orders & Shipments",
   description:
-    "Track AliExpress orders worldwide in seconds. Paste your tracking number for live status, carrier history, and clearer delivery updates at aliexpresstracking.org.",
+    "Paste your AliExpress tracking number to see live status, carrier handoffs, and delivery updates. Free worldwide tracker, no account needed.",
 } as const;
 
 export const AFFILIATE_URL =

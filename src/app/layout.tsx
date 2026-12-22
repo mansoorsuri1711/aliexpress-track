@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "AliExpress Tracking | Quickly Track Your Orders & Shipments",
+    default: "AliExpress Tracking: Free Live Status for Your Order",
     template: `%s | ${BRAND.name}`,
   },
   description: BRAND.description,
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     canonical: SITE_ORIGIN,
   },
   openGraph: {
-    title: "AliExpress Tracking | Quickly Track Your Orders & Shipments",
+    title: "AliExpress Tracking: Free Live Status for Your Order",
     description: BRAND.description,
     url: SITE_ORIGIN,
     siteName: BRAND.name,
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AliExpress Tracking | Quickly Track Your Orders & Shipments",
+    title: "AliExpress Tracking: Free Live Status for Your Order",
     description: BRAND.description,
     creator: BRAND.twitter,
     images: [`${SITE_ORIGIN}${IMAGES.og}`],

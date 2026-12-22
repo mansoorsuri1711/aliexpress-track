@@ -8,12 +8,12 @@ import { BRAND, HOME_FAQS, IMAGES, SITE_ORIGIN } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AliExpress Tracking | Quickly Track Your Orders & Shipments",
+    absolute: "AliExpress Tracking: Free Live Status for Your Order",
   },
   description: BRAND.description,
   alternates: { canonical: SITE_ORIGIN },
   openGraph: {
-    title: "AliExpress Tracking | Quickly Track Your Orders & Shipments",
+    title: "AliExpress Tracking: Free Live Status for Your Order",
     description: BRAND.description,
     url: SITE_ORIGIN,
     siteName: BRAND.name,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AliExpress Tracking | Quickly Track Your Orders & Shipments",
+    title: "AliExpress Tracking: Free Live Status for Your Order",
     description: BRAND.description,
     images: [`${SITE_ORIGIN}${IMAGES.og}`],
   },
