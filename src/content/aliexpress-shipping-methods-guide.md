@@ -7,12 +7,17 @@ Checkout on AliExpress shows several shipping lines. The label affects price, sp
 | Method | Best for | Speed (typical) | Tracking quality |
 | --- | --- | --- | --- |
 | Free / Saver | Low-cost, non-urgent | 30–60+ days | Sparse |
+| AliExpress Choice | Eligible listings in supported markets | Often ~5–12 days | Usually full |
 | AliExpress Standard | Everyday orders | ~15–35 days | Good |
 | Premium | Faster without full express price | Faster than Standard | Good–strong |
 | Postal (ePacket-style / EMS) | Light parcels, select countries | Varies | Mixed–good |
 | Express (DHL, FedEx, UPS…) | Urgent / high value | ~3–10 days after export | Excellent |
 
 Windows vary by destination, weight, and season.
+
+## AliExpress Choice
+
+Choice is a fulfilment programme, not a courier brand. Eligible items move through AliExpress and Cainiao logistics, often with a shorter estimate than ordinary marketplace shipping. Tracking is usually denser, and several Choice items can share one parcel. See [AliExpress Choice shipping and tracking](/aliexpress-choice-shipping-tracking) and [how long AliExpress shipping takes](/how-long-does-aliexpress-shipping-take).
 
 ## AliExpress Standard Shipping
 

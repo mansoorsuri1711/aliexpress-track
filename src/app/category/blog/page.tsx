@@ -6,7 +6,7 @@ import { ARTICLES, BRAND, ROUTES, SITE_ORIGIN } from "@/lib/siteConfig";
 const PAGE_URL = `${SITE_ORIGIN}${ROUTES.blog}`;
 const PAGE_TITLE = "Blog - AliExpress Tracking";
 const PAGE_DESCRIPTION =
-  "Practical AliExpress tracking guides: shipping methods, delivery times, and fixes when tracking stalls or shows no updates.";
+  "Practical AliExpress tracking guides: tracking numbers, shipping times, Choice, customs, delivery problems, and fixes when tracking stalls.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

@@ -9,7 +9,7 @@ Tracking an AliExpress order in 2026 is simpler if you know where the number liv
 3. Use **Track** / **View logistics** / order details.
 4. Copy the **logistics tracking number** (not the order ID).
 
-Also check email and seller messages. Combined packages sometimes share one master tracking ID.
+Also check email and seller messages. Combined packages sometimes share one master tracking ID. If you are unsure which string to copy, use [how to find your AliExpress tracking number](/how-to-find-aliexpress-tracking-number).
 
 ## Step 2 — Track in One Place
 
@@ -65,6 +65,8 @@ Peak sales events (11.11, Black Friday) stretch every range.
 - Number inactive? Wait for first scan; see our [no updates yet](/aliexpress-tracking-shows-no-updates-yet) guide.
 - Status frozen mid-route? Read [tracking not updating](/aliexpress-tracking-not-updating).
 - Choosing shipping next time? Compare options in the [shipping methods guide](/aliexpress-shipping-methods-guide).
+- Need a delivery-time range? See [how long AliExpress shipping takes](/how-long-does-aliexpress-shipping-take).
+- Stuck at import? Read [AliExpress customs clearance](/aliexpress-customs-clearance).
 
 ## Tips for Smoother Tracking
 

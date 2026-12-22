@@ -54,7 +54,7 @@ Open a dispute (or escalate in chat first) when:
 - Delivered status appears but you never received the parcel
 - Evidence points to a fake or unused tracking number
 
-Attach timelines, screenshots from [aliexpresstracking.org](/), and seller chat. Clear evidence speeds outcomes.
+Attach timelines, screenshots from [aliexpresstracking.org](/), and seller chat. Clear evidence speeds outcomes. Step-by-step filing is in [how to open an AliExpress dispute](/how-to-open-aliexpress-dispute). If the status already says delivered, use [delivered but not received](/aliexpress-delivered-but-not-received).
 
 ## Practical Mindset for 2026
 

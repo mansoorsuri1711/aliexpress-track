@@ -38,6 +38,60 @@ export const IMAGES = {
 
 export const ARTICLES = [
   {
+    slug: "how-to-find-aliexpress-tracking-number",
+    title: "How to Find Your AliExpress Tracking Number and Read LP, Cainiao, and Postal Formats",
+    metaTitle: "Find Your AliExpress Tracking Number | LP & Cainiao Formats",
+    description:
+      "Find the real AliExpress tracking number, tell it apart from the order ID, and read LP, Cainiao, postal, and last-mile formats after a carrier handoff.",
+    date: "2026-12-22",
+    image: "/images/blog-tracking-number.webp",
+  },
+  {
+    slug: "how-long-does-aliexpress-shipping-take",
+    title: "How Long Does AliExpress Shipping Take in 2026?",
+    metaTitle: "How Long Does AliExpress Shipping Take in 2026?",
+    description:
+      "Realistic 2026 AliExpress delivery times for Choice, Standard, Saver, Premium, and express, plus how to read the estimate on your own order.",
+    date: "2026-12-21",
+    image: "/images/blog-shipping-time.webp",
+  },
+  {
+    slug: "aliexpress-choice-shipping-tracking",
+    title: "AliExpress Choice Shipping and Tracking: What Changes for Your Parcel",
+    metaTitle: "AliExpress Choice Shipping and Tracking Guide (2026)",
+    description:
+      "What AliExpress Choice means for delivery speed, Cainiao tracking, combined parcels, and what to do when a Choice order stalls or arrives late.",
+    date: "2026-12-20",
+    image: "/images/blog-choice-shipping.webp",
+  },
+  {
+    slug: "aliexpress-customs-clearance",
+    title: "AliExpress Customs Clearance: What the Status Means and What to Do",
+    metaTitle: "AliExpress Customs Clearance Status: Meaning and Next Steps",
+    description:
+      "Read AliExpress customs statuses correctly, see how long clearance can take in 2026, and know when a hold needs payment, documents, or a dispute.",
+    date: "2026-12-19",
+    image: "/images/blog-customs-clearance.webp",
+  },
+  {
+    slug: "aliexpress-delivered-but-not-received",
+    title: "AliExpress Says Delivered but I Did Not Receive It: What to Do",
+    metaTitle: "AliExpress Delivered but Not Received? What to Do Next",
+    description:
+      "If AliExpress tracking says delivered and the parcel is missing, check the last-mile carrier, collect proof, and open a claim before the order window closes.",
+    date: "2026-12-18",
+    image: "/images/blog-delivered-not-received.webp",
+  },
+  {
+    slug: "how-to-open-aliexpress-dispute",
+    title: "How to Open an AliExpress Dispute for a Late, Missing, or Returned Order",
+    metaTitle: "How to Open an AliExpress Dispute for Late or Missing Orders",
+    description:
+      "When to open an AliExpress delivery dispute, which screenshots to attach, and how to file before Buyer Protection ends on a late, missing, or returned order.",
+    date: "2026-12-17",
+    image: "/images/blog-open-dispute.webp",
+  },
+  {
     slug: "aliexpress-tracking-shows-no-updates-yet",
     title: 'AliExpress Tracking Shows “No Updates Yet”? What It Means in 2026',
     metaTitle: 'AliExpress Tracking Shows “No Updates Yet”? What to Do',
@@ -79,7 +133,7 @@ export const ARTICLES = [
     metaTitle: "AliExpress Shipping Methods Guide | Standard, Saver, Premium",
     description:
       "Compare AliExpress Standard, Saver, Premium, Cainiao, postal, and express options by speed, cost, tracking quality, and when each method makes sense.",
-    date: "2026-07-10",
+    date: "2026-12-22",
     image: "/images/blog-shipping-methods.webp",
   },
 ] as const;

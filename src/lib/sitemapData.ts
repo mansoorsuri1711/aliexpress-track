@@ -14,7 +14,7 @@ export type SitemapImage = {
   caption: string;
 };
 
-const TODAY = "2026-07-25";
+const TODAY = "2026-12-22";
 
 export const SITEMAP_PAGES: SitemapPage[] = [
   { path: ROUTES.home, lastmod: TODAY, changefreq: "daily", priority: 1.0 },

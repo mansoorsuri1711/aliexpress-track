@@ -64,6 +64,8 @@ You will see:
 - [Tracking shows no updates yet](/aliexpress-tracking-shows-no-updates-yet)
 - [Tracking not updating](/aliexpress-tracking-not-updating)
 - [Shipping methods compared](/aliexpress-shipping-methods-guide)
+- [Find your AliExpress tracking number](/how-to-find-aliexpress-tracking-number)
+- [How long AliExpress shipping takes](/how-long-does-aliexpress-shipping-take)
 
 ## Why Use aliexpresstracking.org?
 
